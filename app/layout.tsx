@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+});
+
+const body = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+});
+
+export const metadata: Metadata = {
+  title: "ProductSEO AI — Gere conteúdo SEO para produtos com IA",
+  description:
+    "Crie descrições, meta titles, meta descriptions, FAQs e alt texts para seus produtos em segundos, com inteligência artificial.",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="pt-BR" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <body className="font-body antialiased">{children}</body>
+    </html>
+  );
+}
